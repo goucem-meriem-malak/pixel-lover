@@ -12,7 +12,7 @@ using UnityEngine;
 public static class AppIconSetup
 {
     const string Dir = "Assets/Icons/";
-    const string DoneKey = "PixelLove.AppIconApplied.v2";
+    const string DoneKey = "PixelLove.AppIconApplied.v4";
 
     static AppIconSetup()
     {
@@ -39,6 +39,7 @@ public static class AppIconSetup
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.npotScale = TextureImporterNPOTScale.None;
                 importer.isReadable = true;
+                importer.alphaIsTransparency = true;
                 importer.SaveAndReimport();
             }
         }
@@ -47,12 +48,12 @@ public static class AppIconSetup
 
     static bool Apply(bool verbose)
     {
-        var icon = Load("AppIcon.png");
-        var fg = Load("AppIcon_Foreground.png");
-        var bg = Load("AppIcon_Background.png");
+        var icon = Load("PixelLoveIcon.png");
+        var fg = Load("PixelLoveIcon_Foreground.png");
+        var bg = Load("PixelLoveIcon_Background.png");
         if (icon == null)
         {
-            if (verbose) Debug.LogError("[Pixel Love] Assets/Icons/AppIcon.png not found. Copy the whole Assets/Icons folder into your project.");
+            if (verbose) Debug.LogError("[Pixel Love] Assets/Icons/PixelLoveIcon.png not found. Copy the whole Assets/Icons folder into your project.");
             return false;
         }
 

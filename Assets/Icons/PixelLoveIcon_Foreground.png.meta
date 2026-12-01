@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b37d6b203eac5554a8660c7822596ad0
+guid: c90814cf21df8a541bbfe75df9f3276c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 982360510996237158
-    second: AppIcon_0
+      213: 8685794333851755598
+    second: PixelLoveIcon_Foreground_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: AppIcon_0
+      name: PixelLoveIcon_Foreground_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 512
-        height: 512
+        x: 115
+        y: 115
+        width: 202
+        height: 202
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 66b4d431eab02ad00800000000000000
-      internalID: 982360510996237158
+      spriteID: e44a5556de32a8870800000000000000
+      internalID: 8685794333851755598
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      AppIcon_0: 982360510996237158
+      PixelLoveIcon_Foreground_0: 8685794333851755598
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

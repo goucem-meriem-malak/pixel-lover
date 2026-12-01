@@ -1526,17 +1526,21 @@ def write_icons():
     d = os.path.join(ROOT, 'Assets', 'Icons')
     os.makedirs(d, exist_ok=True)
     logo = Image.open(LOGO_SRC).convert('RGBA')
-    sky = (92, 157, 240, 255)
-    # default / legacy icon: crown on sky-blue, nearest-neighbour so pixels stay crisp
-    base = Image.new('RGBA', (512, 512), sky)
-    crown = logo.resize((352, 352), Image.NEAREST)
-    base.alpha_composite(crown, (80, 80))
-    base.save(os.path.join(d, 'AppIcon.png'))
-    # adaptive icon layers (432x432, crown inside the 66% safe zone)
+    # Transparent background everywhere. Crown at 58% so there is clear space around it.
+    # Fresh file names (PixelLoveIcon*) so Unity cannot keep serving a cached older icon.
+    for old in ('AppIcon.png', 'AppIcon_Foreground.png', 'AppIcon_Background.png'):
+        for ext in ('', '.meta'):
+            q = os.path.join(d, old + ext)
+            if os.path.exists(q):
+                os.remove(q)
+    base = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
+    base.alpha_composite(logo.resize((300, 300), Image.NEAREST), (106, 106))
+    base.save(os.path.join(d, 'PixelLoveIcon.png'))
+    # adaptive layers (432x432; Android only shows the middle 66%, so the crown is 46% of the layer)
     fg = Image.new('RGBA', (432, 432), (0, 0, 0, 0))
-    fg.alpha_composite(logo.resize((240, 240), Image.NEAREST), (96, 96))
-    fg.save(os.path.join(d, 'AppIcon_Foreground.png'))
-    Image.new('RGBA', (432, 432), sky).save(os.path.join(d, 'AppIcon_Background.png'))
+    fg.alpha_composite(logo.resize((200, 200), Image.NEAREST), (116, 116))
+    fg.save(os.path.join(d, 'PixelLoveIcon_Foreground.png'))
+    Image.new('RGBA', (432, 432), (0, 0, 0, 0)).save(os.path.join(d, 'PixelLoveIcon_Background.png'))
     print('icons ok')
 
 

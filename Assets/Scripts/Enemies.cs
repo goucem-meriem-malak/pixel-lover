@@ -277,7 +277,7 @@ public class Turtle : EnemyBase
 /// <summary>Frog: sits, then hops toward (or away from) the player. Stomp it, or burn it with a fireball.</summary>
 public class Frog : EnemyBase
 {
-    public float speed = 2.4f;
+    public float speed = 2.0f;
 
     Sprite sitting, hopping;
     float timer;
@@ -302,14 +302,20 @@ public class Frog : EnemyBase
             if (lm != null && lm.PlayerTransform != null && Mathf.Abs(lm.PlayerTransform.position.x - transform.position.x) < 9f)
                 dir = lm.PlayerTransform.position.x < transform.position.x ? -1 : 1;
             // short hops that never leave the ground: look where the hop would land, turn round if it is a drop
-            bool safe = SolidBelowAt(dir * 0.6f) && SolidBelowAt(dir * 1.2f);
-            if (!safe) { dir = -dir; safe = SolidBelowAt(dir * 0.6f) && SolidBelowAt(dir * 1.2f); }
+            bool safe = HopIsSafe();
+            if (!safe) { dir = -dir; safe = HopIsSafe(); }
             if (safe) vy = 7f;
             timer = 0.8f + Random.value * 0.8f;
         }
         bool airborne = !grounded || vy > 0f;
         StepMove(airborne ? speed : 0f, false);
         sr.sprite = (!grounded || vy > 0f) ? hopping : sitting;
+    }
+
+    /// <summary>The whole hop (about 1 unit) must end on solid ground, with a safety margin past the landing spot.</summary>
+    bool HopIsSafe()
+    {
+        return SolidBelowAt(dir * 0.4f) && SolidBelowAt(dir * 0.9f) && SolidBelowAt(dir * 1.4f) && SolidBelowAt(dir * 1.8f);
     }
 
     protected override void OnPlayerTouch(PlayerController2D p)
